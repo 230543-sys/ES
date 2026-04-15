@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPP | Coca-Cola Sostenible</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --cc-red: #F40009;
+            --cc-green: #2D6A4F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-content { display: none; transition: opacity 0.3s ease; }
+        .tab-content.active { display: block; animation: slideUp 0.4s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-active { color: var(--cc-red); transform: translateY(-5px); }
+        
+        .bg-coca-red { background-color: var(--cc-red); }
+        .text-coca-red { color: var(--cc-red); }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen flex flex-col pb-20">
+
+    <header class="bg-coca-red text-white p-6 rounded-b-[3rem] shadow-lg sticky top-0 z-50">
+        <div class="flex justify-between items-center mb-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca Cola" class="h-6 brightness-0 invert">
+            <div class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest">
+                ID: 7501055365472
+            </div>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">Pasaporte Digital de Producto</h1>
+        <p class="text-white/80 text-xs mt-1">Viaje de Sostenibilidad • 600ml</p>
+    </header>
+
+    <main class="flex-grow p-5">
+
+        <section id="inicio" class="tab-content active">
+            <div class="text-center py-8">
+                <img src="https://images.unsplash.com/photo-1622708782596-10dbe486446a?q=80&w=400" alt="Botella 600ml" class="h-64 mx-auto drop-shadow-2xl mb-6">
+                <h2 class="text-2xl font-extrabold text-gray-800 mb-2">¡Bienvenido a tu viaje!</h2>
+                <p class="text-gray-500 text-sm px-6 leading-relaxed">Estás escaneando una botella icónica con un compromiso real por el planeta.</p>
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-2xl shadow-sm text-center">
+                        <span class="text-coca-red font-bold block text-lg">25%</span>
+                        <span class="text-[10px] uppercase text-gray-400">Resina Reciclada</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl shadow-sm text-center">
+                        <span class="text-coca-red font-bold block text-lg" id="current-date">--/--</span>
+                        <span class="text-[10px] uppercase text-gray-400">Envasado</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="huella" class="tab-content">
+            <h3 class="text-lg font-bold mb-4 text-gray-800">Composición del Envase</h3>
+            <div class="bg-white p-6 rounded-3xl shadow-sm mb-6">
+                <canvas id="materialsChart" width="200" height="200"></canvas>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-coca-red/10 p-2 rounded-lg"><i class="fas fa-seedling text-coca-red"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Origen PET Grado Alimenticio</h4>
+                        <p class="text-xs text-gray-500">Resina virgen mezclada con material recolectado de centros locales.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start">
+                    <div class="bg-coca-red/10 p-2 rounded-lg"><i class="fas fa-industry text-coca-red"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Planta de Embotellado</h4>
+                        <p class="text-xs text-gray-500">Procesado con 40% menos consumo de agua que en 2015.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reciclaje" class="tab-content">
+            <h3 class="text-lg font-bold mb-2 text-gray-800">Guía de Disposición Técnica</h3>
+            <p class="text-xs text-gray-400 mb-6 uppercase tracking-wider">Cumple con la economía circular</p>
+            
+            <div class="grid grid-cols-1 gap-4">
+                <div class="flex items-center bg-white p-4 rounded-2xl border-l-4 border-blue-400 shadow-sm">
+                    <span class="w-8 h-8 flex items-center justify-center bg-blue-100 text-blue-600 rounded-full font-bold mr-4 text-sm">1</span>
+                    <p class="text-sm font-semibold">Vacía el contenido excedente</p>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-2xl border-l-4 border-yellow-400 shadow-sm">
+                    <span class="w-8 h-8 flex items-center justify-center bg-yellow-100 text-yellow-600 rounded-full font-bold mr-4 text-sm">2</span>
+                    <p class="text-sm font-semibold">Aplasta la botella (Ahorra espacio)</p>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-2xl border-l-4 border-red-400 shadow-sm">
+                    <span class="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full font-bold mr-4 text-sm">3</span>
+                    <p class="text-sm font-semibold">Cierra con su tapa (PEAD)</p>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-2xl border-l-4 border-green-400 shadow-sm">
+                    <span class="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full font-bold mr-4 text-sm">4</span>
+                    <p class="text-sm font-semibold">Deposita en contenedor de PET</p>
+                </div>
+            </div>
+
+            <div class="mt-8 p-6 bg-green-50 rounded-[2rem] border border-green-200">
+                <div class="flex items-center gap-2 mb-2 text-green-800 font-bold">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Compromiso 2030</span>
+                </div>
+                <p class="text-[11px] text-green-700 leading-relaxed italic">
+                    "Un Mundo Sin Residuos": Nuestro objetivo es recolectar y reciclar el 100% de nuestros envases vendidos para finales de esta década.
+                </p>
+            </div>
+        </section>
+
+        <section id="puntos" class="tab-content">
+            <div class="bg-gray-900 text-white p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-coca-red rounded-full blur-3xl opacity-40"></div>
+                <p class="text-xs uppercase tracking-widest text-white/60 mb-1">Mi Balance</p>
+                <div class="flex items-baseline gap-2">
+                    <span id="puntos-counter" class="text-5xl font-black">450</span>
+                    <span class="text-coca-red font-bold">COINS</span>
+                </div>
+                <div class="mt-6 flex justify-between items-center bg-white/10 p-4 rounded-2xl">
+                    <span class="text-xs">Nivel: Eco-Héroe</span>
+                    <i class="fas fa-medal text-yellow-400"></i>
+                </div>
+            </div>
+            
+            <h4 class="font-bold mt-8 mb-4">Recompensas Disponibles</h4>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center p-4 bg-white rounded-xl shadow-sm opacity-50">
+                    <span class="text-sm font-semibold">Cupón 2x1 600ml</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded text-[10px] font-bold">500 PTS</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-white rounded-xl shadow-sm border border-coca-red/30">
+                    <span class="text-sm font-semibold text-coca-red">Donar a Reforestación</span>
+                    <span class="bg-coca-red text-white px-3 py-1 rounded text-[10px] font-bold">100 PTS</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-100 flex justify-around items-center py-4 px-2 z-50 rounded-t-3xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+        <button onclick="switchTab('inicio')" class="nav-btn flex flex-col items-center gap-1 transition-all duration-300 nav-active" id="btn-inicio">
+            <i class="fas fa-home text-lg"></i>
+            <span class="text-[9px] font-bold uppercase">Inicio</span>
+        </button>
+        <button onclick="switchTab('huella')" class="nav-btn flex flex-col items-center gap-1 transition-all duration-300 text-gray-400" id="btn-huella">
+            <i class="fas fa-chart-pie text-lg"></i>
+            <span class="text-[9px] font-bold uppercase">Huella</span>
+        </button>
+        <button onclick="switchTab('reciclaje')" class="nav-btn flex flex-col items-center gap-1 transition-all duration-300 text-gray-400" id="btn-reciclaje">
+            <i class="fas fa-recycle text-lg"></i>
+            <span class="text-[9px] font-bold uppercase">Reciclar</span>
+        </button>
+        <button onclick="switchTab('puntos')" class="nav-btn flex flex-col items-center gap-1 transition-all duration-300 text-gray-400" id="btn-puntos">
+            <i class="fas fa-star text-lg"></i>
+            <span class="text-[9px] font-bold uppercase">Puntos</span>
+        </button>
+    </nav>
+
+    <script>
+        // Fecha de fabricación dinámica
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('es-MX', {day:'2-digit', month:'short'});
+
+        // Lógica de Pestañas
+        function switchTab(tabId) {
+            // Ocultar todas
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            // Desactivar botones
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active', 'text-coca-red'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.add('text-gray-400'));
+
+            // Activar seleccionada
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('nav-active', 'text-coca-red');
+            activeBtn.classList.remove('text-gray-400');
+
+            // Cargar gráfico si es la pestaña de huella
+            if (tabId === 'huella') {
+                loadChart();
+            }
+        }
+
+        // Gráfico de Materiales
+        let chartInstance = null;
+        function loadChart() {
+            const ctx = document.getElementById('materialsChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['PET Reciclado', 'PET Virgen', 'Tapa (PEAD)', 'Etiqueta'],
+                    datasets: [{
+                        data: [25, 60, 10, 5],
+                        backgroundColor: ['#2D6A4F', '#F40009', '#000', '#f3f4f6'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+    </script>
+</body>
+</html>
